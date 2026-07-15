@@ -1,0 +1,33 @@
+services:
+  wallpaper-unpack:
+    build: .
+    image: wallpaper-unpack:local
+    restart: unless-stopped
+    ports:
+      - "3178:3178"
+    environment:
+      LISTEN_ADDR: ":3178"
+      DATA_DIR: "/data"
+      MAX_UPLOAD_BYTES: "2147483648"
+      MAX_EXTRACTED_BYTES: "8589934592"
+      MAX_ENTRIES: "100000"
+      WORKERS: "2"
+      QUEUE_SIZE: "20"
+      JOB_TTL: "1h"
+      TRUST_PROXY: "false"
+    volumes:
+      - wallpaper-data:/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3178/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  wallpaper-data:

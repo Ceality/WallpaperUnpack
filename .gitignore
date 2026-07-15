@@ -1,0 +1,10 @@
+/bin/
+/data/
+/frontend-dist/*
+!/frontend-dist/index.html
+/web/node_modules/
+/web/dist/
+*.log
+/*.exe
+/*.pkg
+/.idea/
